@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kenzy ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow:hidden;display:flex;justify-content:center;align-items:center;font-family:Arial,sans-serif;background:linear-gradient(135deg,#ffd9e4,#fff1f6);color:#6b1730}
+.card{width:min(92%,650px);min-height:420px;padding:45px 28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:rgba(255,255,255,.9);border-radius:30px;box-shadow:0 15px 50px rgba(180,30,80,.18);position:relative;z-index:2}
+h1{font-size:44px;margin:0 0 20px;color:#e91e63}.heart-big{font-size:55px;margin-bottom:20px;animation:pulse 1.2s infinite}.message{font-size:21px;line-height:1.65;max-width:540px;min-height:105px}.question{font-size:30px;font-weight:bold;line-height:1.4;margin:20px 0 30px}
+button{border:0;border-radius:999px;padding:15px 38px;font-size:19px;font-weight:bold;cursor:pointer;box-shadow:0 7px 18px rgba(0,0,0,.12);transition:.2s}button:hover{transform:scale(1.08)}
+#ok,#yes{background:#e91e63;color:white}#no{background:#eee;color:#555;position:relative}.page2,#final{display:none}
+@keyframes pulse{50%{transform:scale(1.12)}}.heart{position:fixed;bottom:-40px;font-size:22px;animation:float 6s linear forwards;opacity:.75;z-index:1}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+#login{min-height:360px}#login h1{font-size:38px}#password{width:240px;padding:14px 18px;border:2px solid #f2a8bd;border-radius:14px;font-size:18px;text-align:center;outline:none;margin:10px 0 15px}#error{color:#d81b60;font-weight:bold;min-height:25px}
+</style>
+</head>
+<body>
+<div class="card" id="login">
+<div class="heart-big">❤️</div><h1>Something special for you...</h1>
+<input id="password" type="password" placeholder="Enter the password">
+<button id="unlock">Open ❤️</button><div id="error"></div>
+</div>
+
+<div class="card" id="page1" style="display:none">
+<h1>Hey Kenzy ❤️</h1><div class="heart-big">❤️</div>
+<div class="message" id="message"></div><button id="ok">OK ❤️</button>
+</div>
+
+<div class="card page2" id="page2">
+<h1>Kenzy ❤️</h1><div class="heart-big">❤️</div>
+<div class="question">Would you go on a date with me? 🥺❤️</div>
+<div><button id="yes">YES</button><button id="no">NO</button></div>
+</div>
+
+<div class="card" id="final">
+<div class="heart-big">❤️</div><div class="question">YAAAAAY! ❤️🥹</div>
+<div class="message">Finally! You said YES.<br>No more escaping now.<br>You're officially going on a date with me. ❤️</div>
+</div>
+
+<script>
+const correctPassword="1-5-2026";
+const login=document.getElementById("login"),page1=document.getElementById("page1"),page2=document.getElementById("page2"),finalPage=document.getElementById("final"),password=document.getElementById("password"),error=document.getElementById("error");
+
+document.getElementById("unlock").onclick=()=>{
+if(password.value===correctPassword){login.style.display="none";page1.style.display="flex";typeMessage()}
+else{error.textContent="Wrong password 😭❤️";password.value=""}
+};
+password.addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("unlock").click()});
+
+const text="I miss you so much Kenzy and I have something important to ask you... and I really hope you say yes. ❤️";
+function typeMessage(){const box=document.getElementById("message");let i=0;function type(){if(i<text.length){box.textContent+=text[i++];setTimeout(type,35)}}type()}
+
+document.getElementById("ok").onclick=()=>{page1.style.display="none";page2.style.display="flex"};
+
+const no=document.getElementById("no");
+const yes=document.getElementById("yes");
+let tries=0;
+const noTexts=["NO","Are you sure?","Really?","Think again?","Last chance?"];
+
+function escapeNo(){
+  tries++;
+  no.textContent=noTexts[tries-1];
+
+  const scale=1+(tries*0.18);
+  yes.style.transform=`scale(${scale})`;
+
+  if(tries>=5){
+    no.style.transition="all .4s";
+    no.style.transform="scale(0)";
+    no.style.opacity="0";
+    setTimeout(()=>no.remove(),400);
+    return;
+  }
+
+  const x=Math.random()*280-140;
+  const y=Math.random()*180-90;
+  no.style.transform=`translate(${x}px,${y}px)`;
+}
+no.addEventListener("mouseenter",escapeNo);
+no.addEventListener("touchstart",e=>{e.preventDefault();escapeNo()});
+
+document.getElementById("yes").onclick=()=>{page2.style.display="none";finalPage.style.display="flex";for(let j=0;j<40;j++)setTimeout(makeHeart,j*70)};
+function makeHeart(){const h=document.createElement("div");h.className="heart";h.textContent="❤️";h.style.left=Math.random()*100+"vw";h.style.fontSize=15+Math.random()*28+"px";h.style.animationDuration=4+Math.random()*4+"s";document.body.appendChild(h);setTimeout(()=>h.remove(),8000)}
+setInterval(makeHeart,700);
+</script>
+</body>
+</html>
